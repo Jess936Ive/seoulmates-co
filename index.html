@@ -18,6 +18,10 @@
     <nav aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#productos">Productos</a>
+
+<!-- esto permite acceder al panel de control -->
+<a href="#panel">Panel de control</a>
+
         <a href="#multimedia">Multimedia</a>
         <a href="#contacto">Contacto</a>
     </nav>
@@ -93,6 +97,109 @@
             </tr>
         </tbody>
     </table>
+</section>
+
+<!-- esto crea la sección del panel de control -->
+<section id="panel">
+
+    <h2>Panel de control comercial</h2>
+
+    <p>
+        Explora los indicadores comerciales de Seoulmates & Co.
+        y consulta el rendimiento de nuestras categorías de productos.
+    </p>
+
+    <!-- esto agrupa los indicadores comerciales -->
+    <div class="indicadores">
+
+        <article class="indicador">
+            <h3>Ventas totales</h3>
+            <p id="ventas-totales">$0</p>
+        </article>
+
+        <article class="indicador">
+            <h3>Pedidos</h3>
+            <p id="total-pedidos">0</p>
+        </article>
+
+        <article class="indicador">
+            <h3>Clientes</h3>
+            <p id="total-clientes">0</p>
+        </article>
+
+        <article class="indicador">
+            <h3>Productos vendidos</h3>
+            <p id="productos-vendidos">0</p>
+        </article>
+
+    </div>
+
+<!-- esto crea el espacio para el gráfico de ventas -->
+<div class="contenedor-grafico">
+
+    <h3>Ventas por categoría</h3>
+    <p>
+        Selecciona una categoría para consultar sus detalles.
+    </p>
+
+    <!-- aquí aparecerán las barras del gráfico -->
+    <div id="grafico-ventas"></div>
+
+    <!-- aquí aparecerá la información de cada categoría -->
+    <div id="detalle-ventas" aria-live="polite">
+        Selecciona una barra para ver más información.
+    </div>
+
+</div>
+
+<!-- esto crea el reporte de ventas -->
+<div class="contenedor-reporte">
+    <h3>Reporte de ventas</h3>
+    <p>Consulta y filtra las ventas por categoría.</p>
+
+    <!-- esto crea el botón para mostrar y ocultar el reporte -->
+    <button type="button" id="boton-reporte"
+        aria-expanded="true" aria-controls="contenido-reporte">
+        Ocultar reporte
+    </button>
+
+    <!-- esto agrupa el contenido del reporte -->
+    <div id="contenido-reporte">
+        <label for="buscar-categoria">Buscar categoría:</label>
+
+        <input type="search"
+            id="buscar-categoria"
+            placeholder="Escribe una categoría..."
+            autocomplete="off">
+
+        <p>Presiona Escape para limpiar la búsqueda.</p>
+
+        <div class="tabla-reporte">
+
+            <table>
+
+                <caption>Ventas mensuales por categoría</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Unidades vendidas</th>
+                        <th scope="col">Ingresos MXN</th>
+                    </tr>
+                </thead>
+
+                <tbody id="datos-reporte"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="resultado-busqueda" aria-live="polite"></p>
+
+    </div>
+
+</div>
+
 </section>
 
 <section id="multimedia">
@@ -201,6 +308,12 @@
 
     </nav>
 </footer>
+
+<!-- esto conecta la biblioteca jQuery -->
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+
+<!-- esto conecta el archivo JavaScript -->
+<script src="script.js"></script>
 
 </body>
 </html>
